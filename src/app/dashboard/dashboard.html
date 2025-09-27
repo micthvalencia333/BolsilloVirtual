@@ -1,0 +1,101 @@
+
+  <div class="card saldo">
+    <div class="header-saldo">
+   <div class="saludo">
+      <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 
+                 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 
+                 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+      </svg>
+      <span>¡HELLO MICHELL!</span>
+    </div>
+  <div class="acciones">
+  <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 24c1.1 0 2-.9 2-2h-4c0 
+             1.1.9 2 2 2zm6.3-6V11c0-3.1-1.6-5.6-4.7-6.3V4c0-.8-.7-1.5-1.5-1.5S10.5 
+             3.2 10.5 4v.7C7.4 5.4 5.8 7.9 5.8 11v7L4 
+             19v1h16v-1l-1.7-1z"/>
+  </svg>
+
+  
+  <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 
+             10 10 10 10-4.5 10-10S17.5 2 
+             12 2zm1 17h-2v-2h2v2zm1.1-7.3c-.2.3-.5.5-.9.7-.3.2-.5.4-.6.7-.1.2-.2.5-.2.9h-2v-.5c0-.6.1-1.1.3-1.5.2-.4.5-.8.9-1 
+             .3-.2.6-.4.8-.6.2-.2.3-.5.3-.9 
+             0-.4-.1-.7-.4-1-.3-.3-.7-.4-1.3-.4-.5 
+             0-.9.1-1.2.4-.3.3-.4.7-.4 1.2H8c0-1 
+             .4-1.8 1.1-2.4.7-.6 1.6-.9 2.9-.9 
+             1.2 0 2.2.3 2.9.9.7.6 1.1 1.4 
+             1.1 2.4 0 .6-.1 1.1-.4 1.5z"/>
+  </svg>
+</div>
+  </div>
+ <h3>Saldo Disponible</h3>
+  <p class="monto">{{ saldoFinal | currency:'COP':'symbol' }}</p>
+</div>
+
+
+<mat-tab-group>
+  
+  <mat-tab label="Ingresos">
+    <div class="p-4">
+      <h2>📈 Ingresos</h2>
+      <mat-card *ngFor="let ingreso of ingresos">
+        <mat-card-content>
+          <div>
+            <h4>{{ ingreso.descripcion }}</h4>
+            <small>{{ ingreso.fecha | date:'shortDate' }}</small>
+          </div>
+          <div class="mov-ingreso">
+            +{{ ingreso.monto | currency:'COP':'symbol' }}
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Gastos">
+    <div class="p-4">
+      <h2>📉 Gastos</h2>
+      <mat-card *ngFor="let gasto of gastos">
+        <mat-card-content>
+          <div>
+            <h4>{{ gasto.descripcion }}</h4>
+            <small>{{ gasto.fecha | date:'shortDate' }}</small>
+          </div>
+          <div class="mov-gasto">
+            -{{ gasto.monto | currency:'COP':'symbol' }}
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+
+  <mat-tab label="Cajita de Ahorros">
+    <div class="p-4 text-center">
+      <h2>🪙 Mi Cajita de Ahorros</h2>
+      <mat-card>
+        <h1 class="total-ahorros">{{ totalAhorros | currency:'COP':'symbol' }}</h1>
+        <p>Total disponible</p>
+      </mat-card>
+
+      <h3 class="mt-4">Movimientos</h3>
+      <mat-card *ngFor="let mov of ahorros">
+        <mat-card-content>
+          <span>{{ mov.descripcion }}</span>
+          <span [ngClass]="mov.tipo === 'Ingreso' ? 'mov-ingreso' : 'mov-gasto'">
+            {{ mov.tipo === 'Ingreso' ? '+' : '-' }}
+            {{ mov.monto | currency:'COP':'symbol' }}
+          </span>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-tab>
+</mat-tab-group>
+
+
+  
+
+
